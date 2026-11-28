@@ -24,7 +24,8 @@ Use GitHub Issues as the canonical store for initiatives, ideas formerly called 
 
 - Apply `Idea` by default when the user asks to record a new issue they proposed, unless they specify a different readiness label.
 - Apply `Refinned` once all questions blocking implementation have been answered or otherwise resolved. Replace `Idea` when making this transition and preserve unrelated labels.
-- Use the exact label names `Idea` and `Refinned`. If a readiness label is unavailable, follow the repository's label management workflow and proceed with issue creation even if labeling is unavailable.
+- Apply `Implemented` once the implementation is verified on a branch or in a merged pull request. Replace `Idea` or `Refinned` and preserve unrelated labels. Track deployment and validation evidence separately and follow the existing closure rule.
+- Use the exact label names `Idea`, `Refinned`, and `Implemented`. If a readiness label is unavailable, follow the repository's label management workflow and proceed with issue creation even if labeling is unavailable.
 
 ## Migration
 
