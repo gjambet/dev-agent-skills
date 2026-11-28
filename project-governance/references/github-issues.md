@@ -20,6 +20,12 @@ Use GitHub Issues as the canonical store for initiatives, ideas formerly called 
 - Use labels or project fields for finer workflow states only when available; do not make issue creation depend on optional labels.
 - Frame scope and acceptance criteria before implementation. Do not reuse a completed issue for unrelated additional work.
 
+## Issue readiness labels
+
+- Apply `Idea` by default when the user asks to record a new issue they proposed, unless they specify a different readiness label.
+- Apply `Refinned` once all questions blocking implementation have been answered or otherwise resolved. Replace `Idea` when making this transition and preserve unrelated labels.
+- Use the exact label names `Idea` and `Refinned`. If a readiness label is unavailable, follow the repository's label management workflow and proceed with issue creation even if labeling is unavailable.
+
 ## Migration
 
 1. Inventory current tracked records and their owning repositories; include legacy locations and terminal records.
