@@ -41,6 +41,12 @@ description: Apply reusable Java coding and class-design standards. Use when cre
 - Start the stopwatch when execution begins and log the endpoint or operation name and elapsed time in milliseconds when execution ends, including on failure.
 - For asynchronous or reactive endpoints, record the duration when processing completes, fails, or is cancelled.
 
+## Public endpoint timing
+
+- Time every public HTTP endpoint and exposed MCP tool with a `StopWatch` at the inbound adapter boundary. Include endpoints that require client authentication.
+- Centralize timing in the transport's filter, interceptor, or tool wrapper. Reuse existing equivalent instrumentation and record one elapsed duration per invocation.
+- Start timing on entry and stop when the response or tool invocation completes, including errors and asynchronous completion. Use a stable operation label such as the HTTP route template and method or the MCP tool name.
+
 ## Class design
 
 - Keep ordering that exists solely for presentation in the inbound presentation layer. Retrieve data without that presentation-specific order, then apply it after retrieval in a dedicated top-level sorter when sorting has an independent responsibility. Do not encode presentation ordering in database queries; keep database ordering only when storage semantics or deterministic pagination/cursor correctness require it.
