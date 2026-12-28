@@ -1,6 +1,6 @@
 ---
 name: java-coding-standards
-description: Apply reusable Java coding and class-design standards. Use when creating, modifying, or reviewing Java classes, packages, refactoring responsibilities or ports/adapters/schedulers, deciding whether a type should be nested or top-level, or choosing between static and instance methods.
+description: Apply reusable Java coding and class-design standards. Use when creating, modifying, or reviewing Java classes, packages, refactoring responsibilities or ports/adapters/schedulers, deciding whether a type should be nested or top-level, choosing between static and instance methods, or configuring Spring Boot Actuator endpoints and configuration retrieval metadata.
 ---
 
 # Java Coding Standards
@@ -34,6 +34,15 @@ description: Apply reusable Java coding and class-design standards. Use when cre
 - Apply these rules to the components covered by the requested refactor, preserving independent executable/module boundaries. Identify remaining legacy boundaries explicitly; do not hide infrastructure in a renamed core service or claim compliance from directory moves alone.
 - During migration update declarations, paths, imports, wiring, tests and documentation together. Preserve public tool names, JSON fields, required/optional parameters, URLs, authorization, audit coverage, limits and database compatibility unless a behavior change is explicitly requested.
 - Add regression checks for dependency direction and trigger/endpoint placement, plus contract tests for affected exposed schemas and runtime wiring. Run a clean full build/test suite after moving classes to exclude stale compiled classes.
+
+## Spring Boot Actuator endpoints
+
+- Every Spring Boot application must expose the Actuator `health` and `info` endpoints. Both must be reachable without authentication or authorization (including without a bearer token).
+- Configure a non-default Actuator web base path (for example `/management`), using `management.endpoints.web.base-path`. Do not expose these endpoints at the default `/actuator/health` or `/actuator/info` URLs. Document the effective URLs and align monitoring and health checks with them.
+- Permit anonymous read access only to the intended health and info endpoints; do not make other Actuator endpoints or application APIs anonymously accessible as a consequence. Expose only safe health status information to anonymous callers and use network-level isolation where appropriate without requiring endpoint authentication.
+- Implement an `InfoContributor` or equivalent supported mechanism that inventories every application configuration variable supplied through Docker Compose and every variable retrieved from Secret Manager. For each variable, report its name, source, retrieval status and actual value size in UTF-8 bytes (`sizeBytes`); distinguish an empty value (zero bytes) from missing or failed retrievals (no size). Track actual runtime values and refresh the metadata when configuration or secrets are refreshed.
+- Never expose the variable or secret values, partial values, hashes, encoded values, or raw retrieval errors in the info response or related logs. Avoid enabling generic environment/configuration contributors that could disclose values. Follow the complementary Secret Manager observability rules in `project-stack`.
+- Add integration tests verifying anonymous access at the configured URLs, the absence of the default URLs, continued protection of other endpoints, and correct variable names, sources, sizes and statuses without value leakage.
 
 ## Endpoint execution timing
 
