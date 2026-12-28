@@ -15,10 +15,10 @@ description: Apply the required project technology stack. Use when creating, boo
 
 ## Secret Manager observability
 
-- For every Spring Boot application consuming secrets from Secret Manager, expose retrieval metadata through the Spring Boot Actuator `/actuator/info` endpoint using an `InfoContributor` or equivalent supported mechanism.
+- For every Spring Boot application consuming secrets from Secret Manager, expose retrieval metadata through the Spring Boot Actuator `info` endpoint using an `InfoContributor` or equivalent supported mechanism. Use the non-default web base path and anonymous access required by `java-coding-standards`.
 - List every configured variable name read from Secret Manager and the size of its successfully retrieved secret in UTF-8 bytes (`sizeBytes`).
 - Distinguish successfully retrieved, empty, missing, and failed retrievals using an explicit status; report zero bytes for an empty secret and no size for missing or failed retrievals. Base the metadata on actual application retrieval results, not merely configured keys, and update it when secrets are refreshed.
-- Never expose secret values, prefixes, suffixes, hashes, encoded values, or raw retrieval errors through the endpoint or logs. Keep the metadata endpoint restricted to authorized operational users or services; do not make it public.
+- Never expose secret values, prefixes, suffixes, hashes, encoded values, or raw retrieval errors through the endpoint or logs. Keep the anonymous metadata response limited to safe metadata; apply network-level isolation where appropriate, without requiring authentication at the info endpoint.
 - Verify the endpoint reports names, sizes, and statuses correctly without leaking secret values, including for missing and empty secrets.
 
 ## Backend database schemas
